@@ -1,0 +1,30 @@
+feeds:
+  - name: "Reuters Health News"
+    url: "https://feeds.reuters.com/reuters/healthNews"
+    category: "news"
+    enabled: true
+  - name: "BBC Health"
+    url: "https://feeds.bbci.co.uk/news/health/rss.xml"
+    category: "news"
+    enabled: true
+  - name: "Science Daily Health"
+    url: "https://www.sciencedaily.com/rss/health_medicine.xml"
+    category: "research"
+    enabled: true
+  - name: "Medical News Today"
+    url: "https://www.medicalnewstoday.com/rss"
+    category: "news"
+    enabled: true
+  - name: "WebMD Health News"
+    url: "https://rssfeeds.webmd.com/rss/rss.aspx?RSSSource=RSS_PUBLIC"
+    category: "news"
+    enabled: true
+  - name: "Pharmaceutical Technology"
+    url: "https://www.pharmaceutical-technology.com/feeds/rss/"
+    category: "technology"
+    enabled: false
+
+settings:
+  refresh_interval_minutes: 60
+  max_articles_per_feed: 50
+  timeout_seconds: 30
