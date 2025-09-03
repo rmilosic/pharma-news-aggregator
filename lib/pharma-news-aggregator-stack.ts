@@ -2,31 +2,47 @@ import * as cdk from 'aws-cdk-lib';
 import { Construct } from 'constructs';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as apigateway from 'aws-cdk-lib/aws-apigateway';
+import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
+
+interface PharmaNewsAggregatorStackProps extends cdk.StackProps {
+  environment: string;
+}
 
 export class PharmaNewsAggregatorStack extends cdk.Stack {
-  constructor(scope: Construct, id: string, props?: cdk.StackProps) {
+  constructor(scope: Construct, id: string, props: PharmaNewsAggregatorStackProps) {
     super(scope, id, props);
+
+    // DynamoDB table for storing articles
+    const articlesTable = new dynamodb.Table(this, 'ArticlesTable', {
+      tableName: `pharma-news-articles-${props.environment}`,
+      partitionKey: {
+        name: 'url',
+        type: dynamodb.AttributeType.STRING,
+      },
+      billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
+      removalPolicy: cdk.RemovalPolicy.RETAIN,
+      pointInTimeRecovery: true,
+    });
 
     // Lambda function
     const helloWorldFunction = new lambda.Function(this, 'HelloWorldFunction', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      code: lambda.Code.fromAsset('lambda/hello-world', {
-        bundling: {
-          image: lambda.Runtime.NODEJS_18_X.bundlingImage,
-          command: [
-            'bash', '-c',
-            'cp -r /asset-input/* /asset-output/ && cd /asset-output && npm install'
-          ],
-        },
-      }),
+      code: lambda.Code.fromAsset('lambda/hello-world'),
       handler: 'index.handler',
       timeout: cdk.Duration.seconds(30),
+      environment: {
+        ARTICLES_TABLE_NAME: articlesTable.tableName,
+      },
     });
 
+    // Grant Lambda permissions to read/write to DynamoDB table
+    articlesTable.grantReadWriteData(helloWorldFunction);
+
     // API Gateway
+ 
     const api = new apigateway.RestApi(this, 'HelloWorldApi', {
-      restApiName: 'Hello World Service',
-      description: 'This service serves a simple hello world.',
+      restApiName: `Pharma News Aggregator API - ${props.environment}`,
+      description: `Pharma news aggregation service for ${props.environment} environment.`,
     });
 
     const helloWorldIntegration = new apigateway.LambdaIntegration(helloWorldFunction, {

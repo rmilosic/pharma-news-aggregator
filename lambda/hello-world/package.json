@@ -4,6 +4,8 @@
   "description": "Lambda function for pharma news aggregation",
   "main": "index.js",
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.540.0",
+    "@aws-sdk/lib-dynamodb": "^3.540.0",
     "js-yaml": "^4.1.0",
     "rss-parser": "^3.13.0"
   },

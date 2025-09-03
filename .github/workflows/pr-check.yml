@@ -1,0 +1,47 @@
+name: Pull Request Check
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build TypeScript
+        run: npm run build
+
+      - name: CDK synth validation
+        run: npm run synth
+
+      - name: CDK diff (if AWS credentials available)
+        if: ${{ secrets.AWS_ROLE_ARN }}
+        env:
+          AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+        run: |
+          # Configure AWS credentials for diff
+          aws sts assume-role \
+            --role-arn $AWS_ROLE_ARN \
+            --role-session-name github-actions-pr-check \
+            --web-identity-token ${{ env.ACTIONS_ID_TOKEN_REQUEST_TOKEN }} \
+            --web-identity-token-file ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL }}
+          
+          # Run diff for dev environment
+          npm run diff -- --context environment=dev || true
