@@ -25,9 +25,9 @@ export class PharmaNewsAggregatorStack extends cdk.Stack {
     });
 
     // Lambda function
-    const helloWorldFunction = new lambda.Function(this, 'HelloWorldFunction', {
+    const pharmaNewsFeedFunction = new lambda.Function(this, 'PharmaNewsFeedFunction', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      code: lambda.Code.fromAsset('lambda/hello-world'),
+      code: lambda.Code.fromAsset('lambda/pharma-news-feed'),
       handler: 'index.handler',
       timeout: cdk.Duration.seconds(30),
       environment: {
@@ -36,19 +36,19 @@ export class PharmaNewsAggregatorStack extends cdk.Stack {
     });
 
     // Grant Lambda permissions to read/write to DynamoDB table
-    articlesTable.grantReadWriteData(helloWorldFunction);
+    articlesTable.grantReadWriteData(pharmaNewsFeedFunction);
 
     // API Gateway
  
-    const api = new apigateway.RestApi(this, 'HelloWorldApi', {
+    const api = new apigateway.RestApi(this, 'PharmaNewsFeedApi', {
       restApiName: `Pharma News Aggregator API - ${props.environment}`,
       description: `Pharma news aggregation service for ${props.environment} environment.`,
     });
 
-    const helloWorldIntegration = new apigateway.LambdaIntegration(helloWorldFunction, {
+    const pharmaNewsFeedIntegration = new apigateway.LambdaIntegration(pharmaNewsFeedFunction, {
       requestTemplates: { 'application/json': '{ "statusCode": "200" }' },
     });
 
-    api.root.addMethod('GET', helloWorldIntegration);
+    api.root.addMethod('GET', pharmaNewsFeedIntegration);
   }
 }

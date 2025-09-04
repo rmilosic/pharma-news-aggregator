@@ -1,5 +1,5 @@
 import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb';
-import { ArticleItem, saveArticlesToDynamoDB } from '../lambda/hello-world/index';
+import { ArticleItem, saveArticlesToDynamoDB } from '../lambda/pharma-news-feed/index';
 
 // Mock DynamoDB client
 const mockSend = jest.fn();

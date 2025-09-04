@@ -161,9 +161,6 @@ export async function fetchRssFeed(feed: RssFeed, parser: any, maxArticles: numb
     const items = parsedFeed.items?.slice(0, maxArticles) || [];
     
     for (const item of items) {
-      if (item.pubDate) {
-        const pubDate = new Date(item.pubDate);
-        if (isToday(pubDate)) {
           articles.push({
             title: item.title || 'No title',
             link: item.link || '',
@@ -175,8 +172,6 @@ export async function fetchRssFeed(feed: RssFeed, parser: any, maxArticles: numb
             creator: item.creator,
             isoDate: item.isoDate
           });
-        }
-      }
     }
     
     return articles;
