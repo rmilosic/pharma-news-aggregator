@@ -1,0 +1,38 @@
+feeds:
+  - name: "BBC Health"
+    url: "https://feeds.bbci.co.uk/news/health/rss.xml"
+    category: "news"
+    enabled: true
+  - name: "Science Daily Health"
+    url: "https://www.sciencedaily.com/rss/health_medicine.xml"
+    category: "research"
+    enabled: true
+  - name: "Pharmaceutical Technology"
+    url: "https://www.pharmaceutical-technology.com/feeds/rss/"
+    category: "technology"
+    enabled: false
+  - name: "BioPharma Dive"
+    url: "https://www.biopharmadive.com/feeds/news/"
+    category: "industry"
+    enabled: true
+  - name: "STAT News"
+    url: "https://www.statnews.com/feed/"
+    category: "news"
+    enabled: true
+  - name: "PharmaTimes"
+    url: "https://www.pharmatimes.com/rss"
+    category: "industry"
+    enabled: true
+  - name: "FDA Press Releases"
+    url: "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml"
+    category: "regulatory"
+    enabled: true
+  - name: "FDA Drug Safety Updates"
+    url: "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/drugs/rss.xml"
+    category: "regulatory"
+    enabled: true
+
+settings:
+  refresh_interval_minutes: 60
+  max_articles_per_feed: 50
+  timeout_seconds: 30

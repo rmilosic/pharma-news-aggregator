@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "target": "es2020",
+    "module": "commonjs",
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
     "lib": [
       "es2022"
     ],
@@ -20,6 +21,8 @@
     "inlineSources": true,
     "experimentalDecorators": true,
     "strictPropertyInitialization": false,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
     "typeRoots": [
       "./node_modules/@types"
     ]

@@ -1,5 +1,5 @@
 import { APIGatewayProxyEvent } from 'aws-lambda';
-import { handler } from './lambda/hello-world/index';
+import { handler } from '../lambda/pharma-news-feed/index';
 
 // Mock API Gateway event
 const mockEvent: APIGatewayProxyEvent = {
