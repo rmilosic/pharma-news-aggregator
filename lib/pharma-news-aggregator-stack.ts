@@ -3,6 +3,8 @@ import { Construct } from 'constructs';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as apigateway from 'aws-cdk-lib/aws-apigateway';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
+import * as events from 'aws-cdk-lib/aws-events';
+import * as targets from 'aws-cdk-lib/aws-events-targets';
 
 interface PharmaNewsAggregatorStackProps extends cdk.StackProps {
   environment: string;
@@ -50,5 +52,15 @@ export class PharmaNewsAggregatorStack extends cdk.Stack {
     });
 
     api.root.addMethod('GET', pharmaNewsFeedIntegration);
+
+    // EventBridge rule to trigger Lambda daily at 9 AM UTC
+    const dailyScheduleRule = new events.Rule(this, 'DailyPharmaNewsFeedRule', {
+      ruleName: `pharma-news-feed-daily-${props.environment}`,
+      description: 'Trigger pharma news feed aggregation daily at 9 AM UTC',
+      schedule: events.Schedule.cron({ minute: '0', hour: '9' }),
+    });
+
+    // Add the Lambda function as a target for the EventBridge rule
+    dailyScheduleRule.addTarget(new targets.LambdaFunction(pharmaNewsFeedFunction));
   }
 }
