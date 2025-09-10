@@ -1,0 +1,43 @@
+enrichment:
+  settings:
+    batch_size: 25  # Number of articles to process per execution
+    max_articles_per_run: 100  # Maximum articles to process in one lambda execution
+    api_delay_ms: 1000  # Delay between API calls to respect rate limits
+    model_version: "claude-3-haiku-20240307"
+    enrichment_version: "1.0"
+  
+  prompts:
+    analysis_prompt: |
+      Analyze this pharmaceutical/healthcare news article and extract structured metadata. Be precise and factual.
+
+      Title: {title}
+      Content: {content}
+
+      Please provide a JSON response with the following structure:
+      {{
+        "summary": "2-3 sentence executive summary",
+        "keyFindings": ["finding1", "finding2", "finding3"],
+        "therapeuticAreas": ["area1", "area2"],
+        "companies": ["company1", "company2"],
+        "drugs": ["drug1", "drug2"],
+        "sentiment": "positive|negative|neutral",
+        "significance": "high|medium|low",
+        "topics": ["topic1", "topic2", "topic3"],
+        "relevanceScore": 0.85
+      }}
+
+      Guidelines:
+      - Extract only companies, drugs, and therapeutic areas explicitly mentioned
+      - Sentiment reflects the overall tone regarding the pharmaceutical industry/healthcare
+      - Significance assesses potential impact on industry/patients
+      - Topics should be high-level categories (e.g., "clinical trials", "FDA approval", "drug pricing")
+      - Relevance score (0-1) indicates importance to pharma industry
+      - Return only valid JSON, no additional text
+      
+  filters:
+    min_content_length: 50  # Skip articles with less content
+    max_key_findings: 5
+    max_therapeutic_areas: 10
+    max_companies: 10
+    max_drugs: 10
+    max_topics: 5

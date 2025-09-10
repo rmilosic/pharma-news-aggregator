@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "description": "Lambda function for pharma news aggregation",
   "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "clean": "rm -rf dist && find . -name '*.js' -not -path './node_modules/*' -delete && find . -name '*.d.ts' -not -path './node_modules/*' -delete && find . -name '*.js.map' -not -path './node_modules/*' -delete",
+    "prebuild": "npm run clean"
+  },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.540.0",
     "@aws-sdk/lib-dynamodb": "^3.540.0",

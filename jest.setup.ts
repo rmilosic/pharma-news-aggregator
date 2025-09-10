@@ -1,7 +1,21 @@
-// Mock AWS SDK
-jest.mock('@aws-sdk/client-dynamodb');
-jest.mock('@aws-sdk/lib-dynamodb');
+import { config } from 'dotenv';
 
-// Set environment variables for tests
-process.env.ARTICLES_TABLE_NAME = 'test-articles-table';
-process.env.AWS_REGION = 'us-east-1';
+// Load environment variables for tests
+config({ path: '.env' });
+
+
+console.log("env vars: ", process.env)
+
+// Set test environment variables if not already set
+if (!process.env.ANTHROPIC_API_KEY) {
+  process.env.ANTHROPIC_API_KEY = 'test-key';
+}
+
+if (!process.env.AWS_REGION) {
+  process.env.AWS_REGION = 'us-east-1';
+}
+
+if (!process.env.ARTICLES_TABLE_NAME) {
+  process.env.ARTICLES_TABLE_NAME = 'test-articles-table';
+}
+

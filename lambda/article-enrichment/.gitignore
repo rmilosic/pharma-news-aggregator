@@ -1,0 +1,16 @@
+# Compiled files
+*.js
+*.d.ts
+*.js.map
+
+# All compiled files excluded
+
+# Node modules
+node_modules/
+
+# Environment variables
+.env.local
+.env.production
+
+# Logs
+*.log

@@ -5,7 +5,11 @@
     "pharma-news-aggregator": "bin/pharma-news-aggregator.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "npm run build:shared && npm run build:lambdas && tsc",
+    "build:shared": "cd shared && npm run build",
+    "build:lambdas": "npm run build:pharma-news-feed && npm run build:article-enrichment",
+    "build:pharma-news-feed": "cd lambda/pharma-news-feed && npm run build",
+    "build:article-enrichment": "cd lambda/article-enrichment && npm run build",
     "watch": "tsc -w",
     "test": "jest",
     "cdk": "cdk",
@@ -36,6 +40,7 @@
     "@types/xml2js": "^0.4.14",
     "aws-cdk-lib": "2.206.0",
     "constructs": "^10.0.0",
+    "dotenv": "^17.2.2",
     "js-yaml": "^4.1.0",
     "rss-parser": "^3.13.0"
   }

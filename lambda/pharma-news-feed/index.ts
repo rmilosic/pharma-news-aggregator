@@ -6,49 +6,15 @@ const Parser = require('rss-parser');
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb';
 
-interface RssFeed {
-  name: string;
-  url: string;
-  category: string;
-  enabled: boolean;
-}
-
-interface RssConfig {
-  feeds: RssFeed[];
-  settings: {
-    refresh_interval_minutes: number;
-    max_articles_per_feed: number;
-    timeout_seconds: number;
-  };
-}
-
-export interface ArticleItem {
-  title: string;
-  link: string;
-  pubDate: string;
-  contentSnippet?: string;
-  category: string;
-  feedName: string;
-  guid?: string;
-  creator?: string;
-  isoDate?: string;
-}
-
-export interface ArticleRecord {
-  url: string;
-  title: string;
-  pubDate: string;
-  content?: string;
-  category: string;
-  feedName: string;
-  feedUrl: string;
-  guid?: string;
-  creator?: string;
-  isoDate?: string;
-  crawlDate: string;
-  createdAt: string;
-  updatedAt: string;
-}
+// Import shared types
+import { 
+  RssFeed, 
+  RssConfig, 
+  ArticleItem, 
+  ArticleRecord,
+  FeedProcessingResult,
+  FeedAggregatorResponse 
+} from '../../shared/types';
 
 const dynamoClient = new DynamoDBClient({ region: process.env.AWS_REGION || 'us-east-1' });
 const docClient = DynamoDBDocumentClient.from(dynamoClient);
@@ -181,7 +147,7 @@ export async function fetchRssFeed(feed: RssFeed, parser: any, maxArticles: numb
   }
 }
 
-async function ingestAllFeeds(config: RssConfig): Promise<{articles: ArticleItem[], savedCount: number}> {
+async function ingestAllFeeds(config: RssConfig): Promise<FeedProcessingResult> {
   const parser = new Parser();
   const enabledFeeds = config.feeds.filter(feed => feed.enabled);
   const timeoutMs = config.settings.timeout_seconds * 1000;
@@ -245,7 +211,7 @@ export const handler = async (
           date: new Date().toDateString(),
         },
         articles: result.articles,
-      }),
+      } as FeedAggregatorResponse),
     };
   } catch (error) {
     console.error('Handler error:', error);
